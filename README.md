@@ -1,7 +1,7 @@
 ﻿# Crypto Swaps — Non-Custodial Multi-Chain Instant Exchange
 
 [![Package](https://img.shields.io/badge/powered%20by-blockchain--sdk--php-cyan?style=for-the-badge&logo=php)](https://github.com/mrokwor/blockchain-sdk-php)
-[![Framework](https://img.shields.io/badge/Laravel-11.x-red?style=for-the-badge&logo=laravel)](https://laravel.com)
+[![Framework](https://img.shields.io/badge/Laravel-13.x-red?style=for-the-badge&logo=laravel)](https://laravel.com)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 
 A production-grade, non-custodial cryptocurrency instant exchange application inspired by platforms like Changelly, ChangeNOW, and SimpleSwap. Built with **Laravel** and powered by the [**`mrokwor/blockchain-sdk-php`**](https://github.com/mrokwor/blockchain-sdk-php) package.
