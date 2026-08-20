@@ -30,6 +30,70 @@ class SwapController extends Controller
     }
 
     /**
+     * Display a paginated explorer / index of all swaps with filters and statistics.
+     */
+    public function list(Request $request): View
+    {
+        $query = CryptoSwap::query()->latest();
+
+        // Search by UUID, Deposit Address, Payout Address, Tx Hash
+        if ($search = trim((string) $request->input('search'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('uuid', 'like', "%{$search}%")
+                  ->orWhere('deposit_address', 'like', "%{$search}%")
+                  ->orWhere('payout_address', 'like', "%{$search}%")
+                  ->orWhere('deposit_tx_hash', 'like', "%{$search}%")
+                  ->orWhere('payout_tx_hash', 'like', "%{$search}%")
+                  ->orWhere('sweep_tx_hash', 'like', "%{$search}%");
+            });
+        }
+
+        // Filter by Status
+        if ($status = $request->input('status')) {
+            if ($status !== 'all') {
+                $query->where('status', $status);
+            }
+        }
+
+        // Filter by Network (from or to)
+        if ($network = $request->input('network')) {
+            if ($network !== 'all') {
+                $query->where(function ($q) use ($network) {
+                    $q->where('from_network', $network)
+                      ->orWhere('to_network', $network);
+                });
+            }
+        }
+
+        // Filter by Currency (from or to)
+        if ($currency = $request->input('currency')) {
+            if ($currency !== 'all') {
+                $query->where(function ($q) use ($currency) {
+                    $q->where('from_currency', $currency)
+                      ->orWhere('to_currency', $currency);
+                });
+            }
+        }
+
+        $perPage = min(max((int) $request->input('per_page', 15), 5), 50);
+        $swaps = $query->paginate($perPage)->withQueryString();
+
+        // Aggregate statistics
+        $stats = [
+            'total'       => CryptoSwap::count(),
+            'completed'   => CryptoSwap::where('status', 'completed')->count(),
+            'pending'     => CryptoSwap::whereIn('status', ['pending_deposit', 'deposit_detected', 'confirming', 'sweeping', 'sending_payout'])->count(),
+            'active_24h'  => CryptoSwap::where('created_at', '>=', now()->subDay())->count(),
+        ];
+
+        $networksConfig = config('blockchainsdk.networks', []);
+        $availableNetworks = !empty($networksConfig) ? array_keys($networksConfig) : ['tron', 'ethereum', 'bsc', 'polygon', 'arbitrum', 'optimism', 'base', 'avalanche', 'solana', 'bitcoin'];
+        $availableCurrencies = ['USDT', 'USDC', 'BTC', 'ETH', 'SOL', 'TRX', 'BNB', 'POL', 'AVAX'];
+
+        return view('swap.list', compact('swaps', 'stats', 'availableNetworks', 'availableCurrencies'));
+    }
+
+    /**
      * Get live price quote between two selected tokens.
      */
     public function quote(Request $request): JsonResponse
@@ -134,6 +198,7 @@ class SwapController extends Controller
             'uuid'                   => $swap->uuid,
             'swap_status'            => $swap->status,
             'status_label'           => $swap->status_label,
+            'status_badge_html'      => $swap->status_badge_html,
             'step_index'             => $swap->step_index,
             'detected_amount'        => (float) $swap->detected_amount,
             'from_amount'            => (float) $swap->from_amount,

@@ -10,7 +10,7 @@ class GasWalletsPageTest extends TestCase
     {
         $response = $this->get('/gas-wallets');
         $response->assertStatus(200);
-        $response->assertSee('Hot Gas Stations');
+        $response->assertSee('Hot Gas Wallets');
         $response->assertSee('Cold Vaults');
     }
 

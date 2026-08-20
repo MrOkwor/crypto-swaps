@@ -121,6 +121,29 @@ class CryptoSwap extends Model
         };
     }
 
+    /**
+     * Get color-coded HTML status badge component.
+     */
+    public function getStatusBadgeHtmlAttribute(): string
+    {
+        if ($this->isExpired()) {
+            return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-500/10 border border-slate-500/30 text-slate-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Expired</span>';
+        }
+
+        return match ($this->status) {
+            'pending_deposit'  => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Awaiting Deposit</span>',
+            'deposit_detected' => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>Deposit Detected</span>',
+            'confirming'       => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-spin"></span>Confirming</span>',
+            'sweeping'         => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>Sweeping Vault</span>',
+            'sending_payout'   => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>Sending Payout</span>',
+            'completed'        => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00E599]/10 border border-[#00E599]/30 text-[#00E599] text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#00E599]"></span>Completed</span>',
+            'failed'           => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Failed</span>',
+            'expired'          => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-500/10 border border-slate-500/30 text-slate-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Expired</span>',
+            'refunded'         => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-400 text-[11px] font-mono font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span>Refunded</span>',
+            default            => '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-500/10 border border-slate-500/30 text-slate-400 text-[11px] font-mono font-semibold">' . htmlspecialchars(ucfirst(str_replace('_', ' ', $this->status))) . '</span>',
+        };
+    }
+
     public function getDepositExplorerUrlAttribute(): ?string
     {
         return self::getExplorerAddressUrl($this->from_network, $this->deposit_address);

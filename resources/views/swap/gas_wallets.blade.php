@@ -1,22 +1,24 @@
 @extends('layouts.app')
 
-@section('title', 'NexSwap - Gas Stations & Master Vaults Dashboard')
+@section('title', 'Hot Gas Wallets & Master Cold Vaults — NexSwap Multi-Chain Transparency')
+@section('meta_description', 'Inspect automated fee sponsorship gas wallets and cold storage vault addresses across 17 supported networks with real-time balance feeds.')
+@section('meta_keywords', 'crypto gas wallet, master vault, automated gas dispenser, crypto sweep, multi chain gas sponsorship')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1">
     
     <!-- Top Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/[0.08] mb-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-white/[0.08] mb-6 sm:mb-8">
         <div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono font-medium mb-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-mono font-semibold mb-3 shadow-[0_0_15px_-3px_rgba(245,158,11,0.2)]">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                Infrastructure & Fee Dispenser Monitor
+                Automated Gas Sponsorship & Vault Consolidation
             </div>
-            <h1 class="font-heading font-black text-3xl sm:text-4xl text-white tracking-tight">
-                Hot Gas Stations & <span class="gradient-text">Cold Vaults</span>
+            <h1 class="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight">
+                Hot Gas Wallets & <span class="text-amber-400">Cold Vaults</span>
             </h1>
-            <p class="mt-1 text-slate-400 text-sm max-w-2xl">
-                Inspect, monitor, and fund your master cold vaults and hot gas sponsor wallets across 17 multi-chain networks.
+            <p class="mt-1 text-slate-300 text-xs sm:text-sm max-w-2xl">
+                Inspect, monitor, and fund your master cold vaults and automated gas sponsor wallets across 17 supported multi-chain networks.
             </p>
         </div>
 
@@ -26,9 +28,9 @@
                 type="button" 
                 id="refresh-all-btn"
                 onclick="refreshAllBalances()"
-                class="px-4 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-neon"
+                class="px-4 py-2.5 rounded-xl bg-[#00E599]/10 hover:bg-[#00E599]/20 border border-[#00E599]/30 text-[#00E599] text-xs font-mono font-bold flex items-center gap-2 transition-all shadow-[0_0_15px_-3px_rgba(0,229,153,0.25)]"
             >
-                <svg id="global-refresh-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg id="global-refresh-icon" class="w-4 h-4 text-[#00E599]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
                 <span>Check All Live Balances</span>
@@ -36,7 +38,7 @@
         </div>
     </div>
 
-    <!-- Search & Filter Controls -->
+    <!-- Search & Filter Controls (Enforcing text-base for iOS Safari No-Zoom) -->
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <div class="w-full sm:max-w-md">
             <input 
@@ -44,12 +46,12 @@
                 id="search-networks" 
                 oninput="filterCards()" 
                 placeholder="Search network (e.g. Base, Tron, Solana, Ethereum)..." 
-                class="w-full glass-input rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none"
+                class="w-full glass-input rounded-xl px-4 py-2.5 text-base font-mono text-white placeholder-slate-500 focus:outline-none"
             >
         </div>
 
         <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
-            <span>Total Networks: <strong class="text-white">{{ count($wallets) }}</strong></span>
+            <span>Total Configured Networks: <strong class="text-white">{{ count($wallets) }}</strong></span>
         </div>
     </div>
 
@@ -57,7 +59,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="wallets-container">
         @foreach($wallets as $wallet)
         <div 
-            class="wallet-card glass-card rounded-3xl p-6 border border-white/[0.08] hover:border-cyan-500/30 transition-all flex flex-col justify-between"
+            class="wallet-card glass-card rounded-3xl p-6 border border-white/[0.08] hover:border-[#00E599]/30 transition-all flex flex-col justify-between"
             data-network="{{ strtolower($wallet['network']) }}"
             data-currency="{{ strtolower($wallet['currency']) }}"
         >
@@ -65,7 +67,7 @@
                 <!-- Card Header -->
                 <div class="flex items-center justify-between pb-4 border-b border-white/[0.06] mb-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center font-heading font-black text-sm text-cyan-400">
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center font-heading font-black text-sm text-[#00E599]">
                             {{ substr($wallet['network_name'], 0, 3) }}
                         </div>
                         <div>
@@ -78,22 +80,22 @@
                         </div>
                     </div>
 
-                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-[#00E599]/10 text-[#00E599] border border-[#00E599]/20">
                         {{ strtoupper($wallet['type']) }}
                     </span>
                 </div>
 
-                <!-- 1. HOT GAS STATION WALLET (FEE SPONSOR) -->
+                <!-- 1. HOT GAS WALLET (FEE SPONSOR) -->
                 <div class="space-y-2 mb-4 p-4 rounded-2xl bg-black/40 border border-white/[0.05]">
                     <div class="flex items-center justify-between text-[11px] font-mono">
                         <span class="text-amber-400 font-bold flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                            Hot Gas Station (Fee Dispenser)
+                            Hot Gas Wallet (Fee Dispenser)
                         </span>
                         
                         <!-- Gas Key Indicator -->
                         @if($wallet['has_gas_key'])
-                            <span class="text-[9px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 font-bold">
+                            <span class="text-[9px] text-[#00E599] bg-[#00E599]/10 px-1.5 py-0.5 rounded border border-[#00E599]/20 font-bold">
                                 Key Ready
                             </span>
                         @else
@@ -122,7 +124,7 @@
                             </button>
                             <button 
                                 type="button" 
-                                onclick="openQrModal('{{ $wallet['network_name'] }} Gas Station', '{{ $wallet['gas_wallet_address'] }}')" 
+                                onclick="openQrModal('{{ $wallet['network_name'] }} Gas Wallet', '{{ $wallet['gas_wallet_address'] }}')" 
                                 class="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 hover:text-white transition-all"
                                 title="Show QR Code"
                             >
@@ -148,7 +150,7 @@
                             <button 
                                 type="button" 
                                 onclick="fetchSingleBalance('{{ $wallet['network'] }}', '{{ $wallet['gas_wallet_address'] }}')" 
-                                class="text-cyan-400 hover:text-cyan-300"
+                                class="text-[#00E599] hover:text-[#00C27F]"
                                 title="Check Live Balance"
                             >
                                 <svg id="spin-{{ $wallet['network'] }}" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -163,12 +165,12 @@
                 <!-- 2. MASTER COLD VAULT WALLET -->
                 <div class="space-y-2 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.04]">
                     <div class="flex items-center justify-between text-[11px] font-mono">
-                        <span class="text-cyan-400 font-bold flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                        <span class="text-[#38BDF8] font-bold flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
                             Master Cold Vault (Sweep Destination)
                         </span>
                         @if($wallet['master_vault_explorer'])
-                            <a href="{{ $wallet['master_vault_explorer'] }}" target="_blank" class="text-[10px] text-slate-400 hover:text-cyan-400 underline">
+                            <a href="{{ $wallet['master_vault_explorer'] }}" target="_blank" class="text-[10px] text-slate-400 hover:text-[#38BDF8] underline">
                                 Explorer ↗
                             </a>
                         @endif
@@ -197,8 +199,8 @@
             <!-- Footer / Links -->
             <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-slate-500">
                 @if($wallet['gas_wallet_explorer'])
-                    <a href="{{ $wallet['gas_wallet_explorer'] }}" target="_blank" class="hover:text-cyan-400 transition-colors">
-                        View Gas Station on Explorer ↗
+                    <a href="{{ $wallet['gas_wallet_explorer'] }}" target="_blank" class="hover:text-[#00E599] transition-colors">
+                        View Gas Wallet on Explorer ↗
                     </a>
                 @else
                     <span>Explorer: N/A</span>
@@ -213,11 +215,11 @@
 </div>
 
 <!-- QR CODE MODAL -->
-<div id="qr-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
-    <div class="glass-card w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/[0.1] text-center relative transform scale-95 transition-transform duration-300" id="qr-modal-content">
+<div id="qr-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/[0.1] text-center relative transform scale-95 transition-transform duration-300 bg-[#0E1422]" id="qr-modal-content">
         <div class="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
             <h3 class="font-heading font-bold text-base text-white" id="qr-modal-title">Deposit Address</h3>
-            <button type="button" onclick="closeQrModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/[0.06]">
+            <button type="button" onclick="closeQrModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/[0.06] transition-colors">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -228,12 +230,12 @@
             <img id="qr-modal-img" src="" class="w-48 h-48 mx-auto" alt="Address QR">
         </div>
 
-        <div class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-xs font-mono text-cyan-300 break-all select-all mb-4" id="qr-modal-address"></div>
+        <div class="p-3 rounded-xl bg-black/50 border border-white/[0.08] text-xs font-mono text-[#00E599] break-all select-all mb-4" id="qr-modal-address"></div>
 
         <button 
             type="button" 
             onclick="copyToClipboard(document.getElementById('qr-modal-address').innerText, 'Address copied!')"
-            class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs font-mono transition-all"
+            class="w-full py-3 rounded-xl bg-[#00E599] hover:bg-[#00C27F] text-black font-bold text-xs font-mono shadow-[0_0_15px_-3px_rgba(0,229,153,0.35)] transition-all"
         >
             Copy Address
         </button>
@@ -304,7 +306,7 @@
                 const bal = parseFloat(res.balance_formatted) || 0;
                 label.innerText = `${res.balance_formatted} ${res.symbol}`;
                 if (bal > 0) {
-                    label.className = 'font-black text-emerald-400';
+                    label.className = 'font-black text-[#00E599]';
                 } else {
                     label.className = 'font-black text-slate-400';
                 }
@@ -338,9 +340,7 @@
         showToast('All on-chain balances updated!', 'success');
     }
 
-    // Auto-fetch balances on page load
     document.addEventListener('DOMContentLoaded', () => {
-        // Fetch balances sequentially or in small batches
         wallets.forEach((w, idx) => {
             if (w.gas_wallet_address) {
                 setTimeout(() => {

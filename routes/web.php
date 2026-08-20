@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [SwapController::class, 'index'])->name('swap.index');
+Route::get('/swaps', [SwapController::class, 'list'])->name('swap.list');
 Route::get('/gas-wallets', [SwapController::class, 'gasWallets'])->name('swap.gas-wallets');
 Route::post('/api/gas-wallets/balance', [SwapController::class, 'gasWalletBalance'])->name('swap.gas-wallets.balance');
 Route::post('/api/quote', [SwapController::class, 'quote'])->name('swap.quote');
