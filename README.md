@@ -71,8 +71,8 @@ Follow these instructions to clone, configure, and run the application locally o
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/mrokwor/blockchain-sdk-php-examples.git
-cd blockchain-sdk-php-examples/crypto-swaps
+git clone https://github.com/mrokwor/crypto-swaps.git
+cd crypto-swaps
 ```
 
 ### 2. Install PHP Dependencies
