@@ -121,6 +121,10 @@ return [
             'address'     => env('BLOCKCHAIN_GAS_ADDRESS_TRON'),
             'private_key' => env('BLOCKCHAIN_GAS_KEY_TRON'),
         ],
+        'bitcoin'   => [
+            'address'     => env('BLOCKCHAIN_GAS_ADDRESS_BITCOIN'),
+            'private_key' => env('BLOCKCHAIN_GAS_KEY_BITCOIN'),
+        ],
     ],
 
     /*
@@ -372,8 +376,8 @@ return [
             'type'       => 'bitcoin',
             'currency'   => 'BTC',
             'rpc_nodes'  => [
-                'https://mempool.space/api',
                 'https://blockstream.info/api',
+                'https://mempool.space/api',
             ],
             'tokens'     => [],
         ],

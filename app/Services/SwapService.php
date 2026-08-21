@@ -348,11 +348,24 @@ class SwapService
 
             // Bitcoin
             if ($network === 'bitcoin') {
-                $client = new \GuzzleHttp\Client(['timeout' => 5]);
-                $res = $client->get("https://mempool.space/api/tx/{$txHash}/status");
-                $data = json_decode($res->getBody()->getContents(), true);
-                if (!empty($data['confirmed'])) {
-                    return true;
+                $client = new \GuzzleHttp\Client(['timeout' => 5, 'verify' => false, 'http_errors' => false]);
+                $endpoints = [
+                    "https://blockstream.info/api/tx/{$txHash}/status",
+                    "https://mempool.space/api/tx/{$txHash}/status",
+                ];
+                foreach ($endpoints as $url) {
+                    try {
+                        $res = $client->get($url);
+                        if ($res->getStatusCode() === 200) {
+                            $data = json_decode($res->getBody()->getContents(), true);
+                            if (!empty($data['confirmed'])) {
+                                return true;
+                            }
+                            return null; // found, but still unconfirmed in mempool
+                        }
+                    } catch (\Throwable $e) {
+                        // try next
+                    }
                 }
                 return null;
             }
