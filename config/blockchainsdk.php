@@ -156,15 +156,14 @@ return [
             'chain_id'   => 1,
             'currency'   => 'ETH',
             'rpc_nodes'  => [
-                'https://ethereum-rpc.publicnode.com',
                 'https://cloudflare-eth.com',
-                'https://1rpc.io/eth',
                 'https://rpc.ankr.com/eth',
+                'https://eth.llamarpc.com',
             ],
             'tokens' => [
                 'USDT' => ['name' => 'Tether USD', 'contract' => '0xdAC17F958D2ee523a2206206994597C13D831ec7', 'decimals' => 6, 'status' => 'enabled'],
                 'USDC' => ['name' => 'USD Coin',   'contract' => '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', 'decimals' => 6, 'status' => 'enabled'],
-                'WBTC' => ['name' => 'Wrapped BTC', 'contract' => '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599', 'decimals' => 8, 'status' => 'enabled'],
+                'WBTC' => ['name' => 'Wrapped BTC','contract' => '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599', 'decimals' => 8, 'status' => 'enabled'],
                 'DAI'  => ['name' => 'Dai Stable', 'contract' => '0x6B175474E89094C44Da98b954EedeAC495271d0F', 'decimals' => 18, 'status' => 'enabled'],
                 'LINK' => ['name' => 'Chainlink',  'contract' => '0x514910771AF9Ca656af840dff83E8264EcF986CA', 'decimals' => 18, 'status' => 'enabled'],
                 'UNI'  => ['name' => 'Uniswap',    'contract' => '0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984', 'decimals' => 18, 'status' => 'enabled'],
@@ -176,17 +175,16 @@ return [
             'chain_id'   => 56,
             'currency'   => 'BNB',
             'rpc_nodes'  => [
-                'https://bsc-rpc.publicnode.com',
                 'https://bsc-dataseed.binance.org',
-                // 'https://bsc-dataseed1.defibit.io',
-                // 'https://rpc.ankr.com/bsc',
+                'https://bsc-dataseed1.defibit.io',
+                'https://rpc.ankr.com/bsc',
             ],
             'tokens' => [
                 'USDT'  => ['name' => 'Tether USD', 'contract' => '0x55d398326f99059fF775485246999027B3197955', 'decimals' => 18, 'status' => 'enabled'],
                 'USDC'  => ['name' => 'USD Coin',   'contract' => '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d', 'decimals' => 18, 'status' => 'enabled'],
                 'BTCB'  => ['name' => 'Bitcoin BEP2', 'contract' => '0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c', 'decimals' => 18, 'status' => 'enabled'],
                 'ETH'   => ['name' => 'Ethereum BEP2', 'contract' => '0x2170Ed0880ac9A755fd29B2688956BD959F933F8', 'decimals' => 18, 'status' => 'enabled'],
-                'CAKE'  => ['name' => 'PancakeSwap', 'contract' => '0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82', 'decimals' => 18, 'status' => 'enabled'],
+                'CAKE'  => ['name' => 'PancakeSwap','contract' => '0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82', 'decimals' => 18, 'status' => 'enabled'],
                 'FDUSD' => ['name' => 'First Digital USD', 'contract' => '0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409', 'decimals' => 18, 'status' => 'enabled'],
             ],
         ],
@@ -196,9 +194,8 @@ return [
             'chain_id'   => 137,
             'currency'   => 'POL',
             'rpc_nodes'  => [
-                'https://polygon-bor-rpc.publicnode.com',
                 'https://polygon-rpc.com',
-                'https://1rpc.io/matic',
+                'https://rpc.ankr.com/polygon',
             ],
             'tokens' => [
                 'USDT' => ['name' => 'Tether USD', 'contract' => '0xc2132D05D31c914a87C6611C10748AEb04B58e8F', 'decimals' => 6, 'status' => 'enabled'],
@@ -324,7 +321,7 @@ return [
             'rpc_nodes'  => ['https://forno.celo.org'],
             'tokens'     => [
                 'USDT' => ['name' => 'Tether USD', 'contract' => '0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e', 'decimals' => 6, 'status' => 'enabled'],
-                'cUSD' => ['name' => 'Celo Dollar', 'contract' => '0x765DE816845861e75A25fCA122bb6898B8B1282a', 'decimals' => 18, 'status' => 'enabled'],
+                'cUSD' => ['name' => 'Celo Dollar','contract' => '0x765DE816845861e75A25fCA122bb6898B8B1282a', 'decimals' => 18, 'status' => 'enabled'],
             ],
         ],
 
@@ -344,13 +341,12 @@ return [
             'type'       => 'solana',
             'currency'   => 'SOL',
             'rpc_nodes'  => [
-                // 'https://solana-rpc.publicnode.com',
                 'https://api.mainnet-beta.solana.com',
-                // 'https://1rpc.io/sol',
+                'https://solana-mainnet.rpc.extrnode.com',
             ],
             'tokens' => [
                 'USDC' => ['name' => 'USD Coin', 'contract' => 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', 'decimals' => 6, 'status' => 'enabled'],
-                'USDT' => ['name' => 'Tether USD', 'contract' => 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', 'decimals' => 6, 'status' => 'enabled'],
+                'USDT' => ['name' => 'Tether USD','contract' => 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB', 'decimals' => 6, 'status' => 'enabled'],
                 'PYTH' => ['name' => 'Pyth Network', 'contract' => 'HZ1JovNiDcBaKhQPPBpdu5jWALVyNYxgYrmETAb335L', 'decimals' => 6, 'status' => 'enabled'],
                 'JUP'  => ['name' => 'Jupiter',  'contract' => 'JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN', 'decimals' => 6, 'status' => 'enabled'],
                 'BONK' => ['name' => 'Bonk',     'contract' => 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263', 'decimals' => 5, 'status' => 'enabled'],
