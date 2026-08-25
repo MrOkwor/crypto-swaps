@@ -2134,16 +2134,16 @@
         },
         {
             "name": "mrokwor/blockchain-sdk-php",
-            "version": "v1.0.9",
+            "version": "v1.0.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/MrOkwor/blockchain-sdk-php.git",
-                "reference": "f85ef91a078571bcf210917d7dfe112a58be9f14"
+                "reference": "d5d55b1f3fefb462ade5c4f8d14e1469983d6ccb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MrOkwor/blockchain-sdk-php/zipball/f85ef91a078571bcf210917d7dfe112a58be9f14",
-                "reference": "f85ef91a078571bcf210917d7dfe112a58be9f14",
+                "url": "https://api.github.com/repos/MrOkwor/blockchain-sdk-php/zipball/d5d55b1f3fefb462ade5c4f8d14e1469983d6ccb",
+                "reference": "d5d55b1f3fefb462ade5c4f8d14e1469983d6ccb",
                 "shasum": ""
             },
             "require": {
@@ -2207,9 +2207,9 @@
             ],
             "support": {
                 "issues": "https://github.com/MrOkwor/blockchain-sdk-php/issues",
-                "source": "https://github.com/MrOkwor/blockchain-sdk-php/tree/v1.0.9"
+                "source": "https://github.com/MrOkwor/blockchain-sdk-php/tree/v1.0.15"
             },
-            "time": "2026-08-21T00:24:15+00:00"
+            "time": "2026-08-25T12:52:11+00:00"
         },
         {
             "name": "nesbot/carbon",

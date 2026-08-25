@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SwapController;
+use App\Http\Controllers\WithdrawalController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,3 +20,9 @@ Route::post('/api/swaps', [SwapController::class, 'store'])->name('swap.store');
 Route::get('/swap/{uuid}', [SwapController::class, 'show'])->name('swap.show');
 Route::get('/api/swaps/{uuid}/status', [SwapController::class, 'status'])->name('swap.status');
 Route::post('/api/swaps/{uuid}/check', [SwapController::class, 'checkNow'])->name('swap.check');
+
+// Master Wallets & Token Withdrawal Console
+Route::get('/master-wallets/withdraw', [WithdrawalController::class, 'index'])->name('admin.withdraw');
+Route::post('/api/master-wallets/balance', [WithdrawalController::class, 'getBalance'])->name('admin.withdraw.balance');
+Route::post('/api/master-wallets/withdraw', [WithdrawalController::class, 'withdraw'])->name('admin.withdraw.execute');
+

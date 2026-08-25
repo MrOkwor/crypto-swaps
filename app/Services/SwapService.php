@@ -106,7 +106,19 @@ class SwapService
 
             // Check if funds have arrived (minimum viable deposit > 0)
             if ($balance > 0) {
-                $depositTxHash = $swap->deposit_tx_hash ?? $this->fetchDepositTxHash($swap);
+                $depositTx = $this->fetchDepositTransaction($swap);
+                $depositTxHash = $depositTx['tx_hash'] ?? $swap->deposit_tx_hash;
+
+                $meta = $swap->meta ?? [];
+                if (!empty($depositTx['from_address'])) {
+                    $meta['deposit_from_address'] = $depositTx['from_address'];
+                }
+                if (!empty($depositTx['block_number'])) {
+                    $meta['deposit_block_number'] = $depositTx['block_number'];
+                }
+                if (isset($depositTx['log_index'])) {
+                    $meta['deposit_log_index'] = $depositTx['log_index'];
+                }
 
                 // Recalculate target payout amount dynamically based on actual deposited funds
                 if (abs($balance - (float) $swap->from_amount) > 0.00000001) {
@@ -130,12 +142,14 @@ class SwapService
                         'actual_to_amount'    => $actualToAmount,
                         'deposit_tx_hash'     => $depositTxHash,
                         'deposit_detected_at' => now(),
+                        'meta'                => $meta,
                     ]);
                 } else {
                     $swap->update([
                         'detected_amount'  => $balance,
                         'actual_to_amount' => $actualToAmount,
                         'deposit_tx_hash'  => $depositTxHash ?? $swap->deposit_tx_hash,
+                        'meta'             => $meta,
                     ]);
                 }
 
@@ -163,17 +177,53 @@ class SwapService
     }
 
     /**
+     * Attempt to discover incoming transaction details (hash, sender, block, raw amount) for the deposit address.
+     */
+    public function fetchDepositTransaction(CryptoSwap $swap): ?array
+    {
+        try {
+            $driver = Blockchain::driver($swap->from_network);
+
+            if (method_exists($driver, 'getLatestIncomingTransaction')) {
+                $decimals = 18;
+                $supportedTokens = PriceFeedService::getSupportedTokens();
+                foreach ($supportedTokens as $token) {
+                    if (strtoupper($token['symbol']) === $swap->from_currency && strtolower($token['network']) === $swap->from_network) {
+                        $decimals = (int) ($token['decimals'] ?? 18);
+                        break;
+                    }
+                }
+
+                $tx = $driver->getLatestIncomingTransaction($swap->deposit_address, $swap->from_token_contract, $decimals);
+                if ($tx) {
+                    return $tx;
+                }
+            }
+
+            if (method_exists($driver, 'getLatestIncomingTxHash')) {
+                $hash = $driver->getLatestIncomingTxHash($swap->deposit_address, $swap->from_token_contract);
+                if ($hash) {
+                    return [
+                        'tx_hash'      => $hash,
+                        'from_address' => null,
+                    ];
+                }
+            }
+
+            return null;
+        } catch (\Throwable $e) {
+            Log::warning("Could not fetch deposit transaction for {$swap->uuid}: " . $e->getMessage());
+            return null;
+        }
+    }
+
+    /**
      * Attempt to discover incoming transaction hash for the deposit address.
      */
     public function fetchDepositTxHash(CryptoSwap $swap): ?string
     {
-        try {
-            $driver = Blockchain::driver($swap->from_network);
-            return $driver->getLatestIncomingTxHash($swap->deposit_address, $swap->from_token_contract);
-        } catch (\Throwable $e) {
-            Log::warning("Could not fetch deposit tx hash for {$swap->uuid}: " . $e->getMessage());
-            return null;
-        }
+        $tx = $this->fetchDepositTransaction($swap);
+        return $tx['tx_hash'] ?? null;
     }
 
     /**

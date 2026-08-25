@@ -262,31 +262,46 @@ class PriceFeedService
     /**
      * Get USD price for a token symbol.
      */
-    public function getUsdPrice(string $symbol): float
+    /**
+     * Fetch and cache all USD token prices in a single batch request.
+     */
+    public static function getAllPrices(): array
     {
-        $symbol = strtoupper($symbol);
-
-        if (in_array($symbol, ['USDT', 'USDC', 'FDUSD', 'BUSD'])) {
-            return 1.0;
-        }
-
-        return Cache::remember("crypto_price_usd_{$symbol}", 60, function () use ($symbol) {
+        return Cache::remember("crypto_all_usd_prices", 60, function () {
+            $prices = self::$fallbackUsdPrices;
             try {
-                // Try Binance public price ticker
-                $pair = "{$symbol}USDT";
-                $response = Http::timeout(3)->get("https://api.binance.com/api/v3/ticker/price", [
-                    'symbol' => $pair,
-                ]);
-
-                if ($response->successful() && isset($response['price'])) {
-                    return (float) $response['price'];
+                $response = Http::timeout(3)->get("https://api.binance.com/api/v3/ticker/price");
+                if ($response->successful()) {
+                    $tickers = $response->json();
+                    foreach ($tickers as $t) {
+                        $sym = $t['symbol'] ?? '';
+                        if (str_ends_with($sym, 'USDT')) {
+                            $base = substr($sym, 0, -4);
+                            $prices[$base] = (float) $t['price'];
+                        }
+                    }
                 }
             } catch (\Throwable $e) {
                 // Fallback to static pricing table
             }
 
-            return self::$fallbackUsdPrices[$symbol] ?? 1.0;
+            return $prices;
         });
+    }
+
+    /**
+     * Get live USD price for a single crypto symbol.
+     */
+    public function getUsdPrice(string $symbol): float
+    {
+        $symbol = strtoupper($symbol);
+
+        if (in_array($symbol, ['USDT', 'USDC', 'FDUSD', 'BUSD', 'DAI', 'CUSD', 'USDD'])) {
+            return 1.0;
+        }
+
+        $allPrices = self::getAllPrices();
+        return $allPrices[$symbol] ?? (self::$fallbackUsdPrices[$symbol] ?? 1.0);
     }
 
     /**

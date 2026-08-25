@@ -72,9 +72,11 @@ class FillDepositHashCommand extends Command
         foreach ($swaps as $swap) {
             $this->line("Checking [{$swap->uuid}] on {$swap->from_network} (Deposit: {$swap->deposit_address})...");
 
-            $txHash = $swapService->fetchDepositTxHash($swap);
+            $depositTx = $swapService->fetchDepositTransaction($swap);
+            $txHash = $depositTx['tx_hash'] ?? null;
+            $fromAddress = $depositTx['from_address'] ?? null;
 
-            // If an API key was passed via CLI for EVM chains
+            // If an API key was passed via CLI for EVM chains as fallback
             if (!$txHash && $apiKey && in_array(strtolower($swap->from_network), ['bsc', 'ethereum', 'polygon', 'base', 'arbitrum', 'optimism'])) {
                 $network = strtolower($swap->from_network);
                 $endpoints = [
@@ -96,11 +98,13 @@ class FillDepositHashCommand extends Command
                             foreach ($data['result'] as $tx) {
                                 if (strtolower($tx['to'] ?? '') === strtolower($swap->deposit_address)) {
                                     $txHash = $tx['hash'];
+                                    $fromAddress = $tx['from'] ?? $fromAddress;
                                     break;
                                 }
                             }
                             if (!$txHash && !empty($data['result'][0]['hash'])) {
                                 $txHash = $data['result'][0]['hash'];
+                                $fromAddress = $data['result'][0]['from'] ?? $fromAddress;
                             }
                         }
                     } catch (\Throwable $e) {
@@ -110,8 +114,14 @@ class FillDepositHashCommand extends Command
             }
 
             if ($txHash) {
-                $swap->update(['deposit_tx_hash' => $txHash]);
-                $this->info("   -> Discovered & Saved TX: {$txHash}");
+                $updateData = ['deposit_tx_hash' => $txHash];
+                if ($fromAddress) {
+                    $meta = $swap->meta ?? [];
+                    $meta['deposit_from_address'] = $fromAddress;
+                    $updateData['meta'] = $meta;
+                }
+                $swap->update($updateData);
+                $this->info("   -> Discovered & Saved TX: {$txHash}" . ($fromAddress ? " (From: {$fromAddress})" : ''));
                 $tableRows[] = [
                     $swap->uuid,
                     $swap->from_network,

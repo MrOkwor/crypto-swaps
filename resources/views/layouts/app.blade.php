@@ -120,6 +120,10 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                     <span>Gas Wallets</span>
                 </a>
+                <a href="{{ route('admin.withdraw') }}" class="flex px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all items-center gap-1.5 {{ request()->routeIs('admin.withdraw') ? 'bg-purple-500 text-white shadow-[0_0_15px_-3px_rgba(168,85,247,0.4)]' : 'text-slate-300 hover:text-white hover:bg-white/[0.06]' }}">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                    <span>Withdraw</span>
+                </a>
                 <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs font-mono font-medium text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-[#00E599] animate-pulse"></span>
                     <span>17 Chains</span>
@@ -207,6 +211,17 @@
                         </span>
                         <span class="text-xs">→</span>
                     </a>
+
+                    <a 
+                        href="{{ route('admin.withdraw') }}" 
+                        class="flex items-center justify-between px-4 py-3 rounded-2xl transition-all {{ request()->routeIs('admin.withdraw') ? 'bg-purple-500 text-white font-bold shadow-[0_0_15px_-3px_rgba(168,85,247,0.3)]' : 'text-slate-300 hover:text-white hover:bg-white/[0.04]' }}"
+                    >
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                            <span>Vault Withdrawals</span>
+                        </span>
+                        <span class="text-xs">→</span>
+                    </a>
                 </nav>
             </div>
 
@@ -249,6 +264,7 @@
                         <li><a href="{{ route('swap.index') }}" class="hover:text-[#00E599] transition-colors">Instant Exchange</a></li>
                         <li><a href="{{ route('swap.list') }}" class="hover:text-[#00E599] transition-colors">Public Swaps Ledger</a></li>
                         <li><a href="{{ route('swap.gas-wallets') }}" class="hover:text-[#00E599] transition-colors">Gas Wallets & Vaults</a></li>
+                        <li><a href="{{ route('admin.withdraw') }}" class="hover:text-purple-400 transition-colors">Vault Withdrawals</a></li>
                     </ul>
                 </div>
 

@@ -24,6 +24,15 @@
 
         <!-- Header Actions -->
         <div class="flex flex-wrap items-center gap-3">
+            <a 
+                href="{{ route('admin.withdraw') }}"
+                class="px-4 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-600 text-white text-xs font-heading font-black flex items-center gap-2 transition-all shadow-[0_0_15px_-3px_rgba(168,85,247,0.4)]"
+            >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Withdraw Vault Tokens</span>
+            </a>
             <button 
                 type="button" 
                 id="refresh-all-btn"

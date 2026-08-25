@@ -13,6 +13,9 @@ class BlockchainSdkDeposit extends Model
 
     protected $casts = [
         'amount'       => 'decimal:8',
+        'log_index'    => 'integer',
+        'block_number' => 'integer',
+        'decimals'     => 'integer',
         'is_credited'  => 'boolean',
         'is_swept'     => 'boolean',
         'credited_at'  => 'datetime',
